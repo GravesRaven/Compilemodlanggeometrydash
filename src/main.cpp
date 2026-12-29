@@ -1,6 +1,7 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/CCLabelBMFont.hpp>
 #include <fstream>
+#include <unordered_map>
 
 using namespace geode::prelude;
 
@@ -9,9 +10,15 @@ static const char* traduire(const char* texte) {
         std::unordered_map<std::string, std::string> t;
         std::ifstream f(Mod::get()->getResourcesDir() / "fr.json");
         auto json = matjson::parse(f);
-        if (!json) { log::error("fr.json illisible"); return t; }
-        for (auto& [cle, val] : json.unwrap()) {
-            if (auto s = val.asString()) t[cle] = s.unwrap();
+        if (!json) {
+            log::error("fr.json illisible");
+            return t;
+        }
+        auto racine = json.unwrap();
+        for (auto const& val : racine) {
+            auto cle = val.getKey();
+            auto s = val.asString();
+            if (cle && s) t[*cle] = s.unwrap();
         }
         return t;
     }();
