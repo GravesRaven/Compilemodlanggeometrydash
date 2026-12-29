@@ -1,0 +1,10 @@
+{
+  "geode": "6.2.0",
+  "gd": { "win": "2.2091", "android": "2.2091" },
+  "id": "perso.francais",
+  "name": "Pack Francais",
+  "version": "v0.1.0",
+  "developer": "perso",
+  "description": "Traduit une partie des textes de Geometry Dash en francais.",
+  "resources": { "files": ["resources/fr.json"] }
+}
